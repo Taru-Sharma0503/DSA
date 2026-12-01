@@ -1,33 +1,40 @@
 class Solution {
     public int removeStones(int[][] stones) {
-        int n=stones.length,uniqueParents=0;
-        int parent[]=new int[n];
-        int size[]=new int[n];
+        int n = stones.length, uniqueParents = 0;
+        int parent[] = new int[n];
+        int size[] = new int[n];
 
-        for(int i=0;i<n;i++){
-            parent[i]=i;
-            size[i]=1;
+        HashMap<Integer, Integer> rowMap = new HashMap<>();
+        HashMap<Integer, Integer> colMap = new HashMap<>();
+
+        for (int i = 0; i < n; i++) {
+            parent[i] = i;
+            size[i] = 1;
         }
 
-        for(int i=1;i<n;i++){
-            int row1=stones[i][0];
-            int col1=stones[i][1];
-            for(int j=0;j<i;j++){
-                int row2=stones[j][0];
-                int col2=stones[j][1];
+        for (int i = 0; i < n; i++) {
+            int row = stones[i][0];
+            int col = stones[i][1];
 
-                if(row1==row2 || col1==col2){
-                    union(stones,i,j,parent,size);
-                }
+            if (rowMap.containsKey(row)) {
+                union(stones, i, rowMap.get(row), parent, size);
+            } else {
+                rowMap.put(row, i);
+            }
+
+            if (colMap.containsKey(col)) {
+                union(stones, i, colMap.get(col), parent, size);
+            } else {
+                colMap.put(col, i);
             }
         }
 
-        for(int i=0;i<n;i++){
-            if(parent[i]==i)
+        for (int i = 0; i < n; i++) {
+            if (find(i, parent) == i)
                 uniqueParents++;
         }
 
-        return n-uniqueParents;
+        return n - uniqueParents;
     }
 
     public boolean union(int[][] stones, int a, int b, int parent[], int[] size) {
