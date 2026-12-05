@@ -2,23 +2,30 @@ class Solution {
     public String customSortString(String order, String s) {
         int orderLen = order.length();
         int sLen = s.length();
-        HashMap<Character, Integer> map = new HashMap<>();
+        int freq[] = new int[26];
+        int freqs[] = new int[26];
 
         for (int i = 0; i < orderLen; i++) {
-            map.put(order.charAt(i), i);
+            freq[order.charAt(i) - 'a']++;
         }
 
-        StringBuilder ans = new StringBuilder(s);
-        for (int i = 0; i < sLen - 1; i++) {
-            for (int j = i + 1; j < sLen; j++) {
-                char ch1 = ans.charAt(i);
-                char ch2 = ans.charAt(j);
+        StringBuilder ans = new StringBuilder();
+        for (int i = 0; i < sLen; i++) {
+            char ch = s.charAt(i);
+            freqs[ch - 'a']++;
+            if (freq[ch - 'a'] == 0) {
+                ans.insert(0, ch);
+            } else {
+                freq[ch - 'a'] = -1;
+            }
+        }
 
-                if (!map.containsKey(ch2) || !map.containsKey(ch1))
-                    continue;
-                if (map.get(ch2) < map.get(ch1)) {
-                    ans.setCharAt(i, ch2);
-                    ans.setCharAt(j, ch1);
+        for (int i = orderLen - 1; i >= 0; i--) {
+            char ch = order.charAt(i);
+            if (freq[ch - 'a'] == -1) {
+                while (freqs[ch - 'a'] > 0) {
+                    ans.insert(0, ch);
+                    freqs[ch - 'a']--;
                 }
             }
         }
