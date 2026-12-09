@@ -1,12 +1,16 @@
 class Solution {
     public boolean isThree(int n) {
-        int divisorCount = 0;
-
-        for (int i = 1; i <= n; i++) {
-            if (n % i == 0)
-                divisorCount++;
+        int count=0;
+        for(int i=1;i*i<n+1;i++){
+            if(n%i==0){
+                if(i*i == n){
+                    count++;
+                }
+                else{
+                    count+=2;
+                }
+            }
         }
-
-        return divisorCount == 3;
+        return count==3;
     }
 }
